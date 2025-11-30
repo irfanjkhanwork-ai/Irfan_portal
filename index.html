@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Russell Portal — Essays</title>
+
+  <style>
+    /* Retro/clean style inspired by your screenshots */
+    :root{
+      --bg:#f7f4e0;
+      --teal:#78cbb3;
+      --link:#0b5ed7;
+      --card:#ffffff;
+      --muted:#666;
+      --maxw:920px;
+    }
+    body{
+      margin:0;
+      padding:14px;
+      font-family: "Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",Arial,sans-serif;
+      background:var(--bg);
+      color:#111;
+      -webkit-text-size-adjust:100%;
+    }
+    .container{ max-width:var(--maxw); margin:8px auto; }
+
+    header{
+      background:var(--teal);
+      color:white;
+      padding:20px;
+      font-weight:700;
+      font-size:1.45rem;
+      border-radius:4px;
+      box-sizing:border-box;
+      border:6px solid rgba(0,0,0,0.06);
+    }
+
+    .toolbar{
+      margin:12px 0;
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .searchbox{ flex:1 1 220px; display:flex; gap:6px; }
+    input[type="search"]{
+      padding:8px 10px;
+      border:1px solid #cfcfcf;
+      border-radius:4px;
+      width:100%;
+      box-sizing:border-box;
+      background:white;
+    }
+    select, button{
+      padding:8px 10px;
+      border-radius:4px;
+      border:1px solid #cfcfcf;
+      background:white;
+      cursor:pointer;
+    }
+    button.small{ padding:7px 10px; }
+
+    .content{ display:flex; gap:18px; margin-top:8px; align-items:flex-start; }
+    .left{ flex:1 1 420px; }
+    .right{ width:300px; flex:0 0 300px; }
+
+    .card{
+      background:var(--card);
+      padding:12px;
+      border-radius:4px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.02);
+      margin-bottom:12px;
+    }
+
+    .list-title{ font-weight:700; margin-bottom:8px; color:#222; }
+    ol.essays{ padding-left:18px; margin:0; }
+    ol.essays li{
+      margin:10px 0;
+    }
+    .meta{ color:var(--muted); font-size:0.95rem; display:block; margin-top:4px; }
+    a{ color:var(--link); text-decoration:underline; }
+    a.small{ font-size:0.95rem; margin-right:8px; }
+
+    /* annotation pop */
+    .annotation{ display:none; margin-top:8px; padding:8px; background:#fff9e6; border-left:3px solid #ffd166; font-size:0.95rem; }
+    .show .annotation{ display:block; }
+
+    /* sample article preview */
+    .article{
+      margin-top:8px;
+    }
+    .article h2{ margin:4px 0 8px 0; font-size:1.05rem; }
+    .article p{ margin:8px 0; line-height:1.5; }
+
+    /* footer small */
+    .foot{ margin-top:14px; color:var(--muted); font-size:0.9rem; }
+
+    @media (max-width:720px){
+      .content{ flex-direction:column-reverse; }
+      .right{ width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>Bertrand Russell: Portal — Essays & Notes</header>
+
+    <div class="toolbar card">
+      <div class="searchbox">
+        <input id="q" type="search" placeholder="Search titles, authors, keywords…" />
+        <button id="btnSearch" class="small">Search</button>
+      </div>
+
+      <select id="filterCategory" title="Filter by category">
+        <option value="all">All categories</option>
+        <option value="essay">Essay</option>
+        <option value="commentary">Commentary</option>
+        <option value="translation">Translation</option>
+        <option value="review">Review</option>
+      </select>
+
+      <select id="sortBy" title="Sort">
+        <option value="number">By newsletter number</option>
+        <option value="title">By title (A→Z)</option>
+        <option value="date">By date (new→old)</option>
+      </select>
+
+      <button id="toggleAnno" title="Show/hide annotations" class="small">Toggle annotations</button>
+    </div>
+
+    <div class="content">
+      <!-- LEFT: list -->
+      <div class="left">
+        <div class="card">
+          <div class="list-title">Essays & related items (click to open)</div>
+
+          <!-- Numbering style: (NN) "Title" — (issue) -->
+          <ol id="essayList" class="essays">
+            <li data-category="essay" data-number="01" data-date="1974-05-01">
+              (01) <a href="#" class="open" data-id="e1">"Russell Speaks"</a>
+              <span class="meta">— with annotation by Takashi Tomiya (newsletter 01)</span>
+              <div class="annotation">Annotation: Short notes on original publication, Japanese editor remarks, and references.</div>
+            </li>
+
+            <li data-category="essay" data-number="02" data-date="1974-06-01">
+              (02) <a href="#" class="open" data-id="e2">"The Practice and Theory of Bolshevism"</a>
+              <span class="meta">— Teruhiko Egami (newsletter 02)</span>
+              <div class="annotation">Annotation: Translation notes, bibliographic references, and links to scans.</div>
+            </li>
+
+            <li data-category="translation" data-number="03" data-date="1974-07-01">
+              (03) <a href="#" class="open" data-id="e3">"Why I Am Not a Christian"</a>
+              <span class="meta">— Masaru Otake (translation) (newsletter 03)</span>
+              <div class="annotation">Annotation: Translator commentary and textual variants.</div>
+            </li>
+
+            <li data-category="essay" data-number="04" data-date="1974-08-01">
+              (04) <a href="#" class="open" data-id="e4">"Introduction to Mathematical Philosophy"</a>
+              <span class="meta">— Hideyoshi Nakamura (newsletter 04)</span>
+              <div class="annotation">Annotation: Short chapter notes and recommended readings.</div>
+            </li>
+
+            <!-- more sample items -->
+            <li data-category="commentary" data-number="05" data-date="1974-09-01">
+              (05) <a href="#" class="open" data-id="e5">"The Novel" — Sachatopolk</a>
+              <span class="meta">— Osamu Ono (commentary) (newsletter 05)</span>
+              <div class="annotation">Annotation: Publisher history and context.</div>
+            </li>
+          </ol>
+
+          <div class="foot">Tip: click an essay title to preview; use the search or filters to narrow results.</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: preview / options -->
+      <aside class="right">
+        <div id="preview" class="card">
+          <div style="font-weight:700">Article preview</div>
+
+          <div id="previewInner" class="article">
+            <h2>Select an essay to see details</h2>
+            <p class="meta">Includes: issue number, author, short summary, download links, and annotation toggle.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+          <div style="font-weight:700; margin-bottom:6px;">Quick actions</div>
+          <div>
+            <a id="downloadPdf" class="small" href="#" download>Download PDF</a><br/>
+            <a id="openFull" class="small" href="#" target="_blank">Open full page</a><br/>
+            <a id="viewSources" class="small" href="#">View sources / bibliog.</a><br/>
+            <a id="saveFav" class="small" href="#">Save to favorites</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <div style="font-weight:700">How entries are formatted</div>
+      <ul style="margin:8px 0 0 18px; color:var(--muted)">
+        <li>Numbers in parentheses show the newsletter issue (like your screenshots).</li>
+        <li>Click title → preview; click "Open full page" in preview to read the full text (or download PDF).</li>
+        <li>Annotations are short editorial notes attached to each item; use the toggle to show/hide them.</li>
+      </ul>
+    </div>
+
+    <div class="foot">Last updated: <span id="lastUpdated">2025-11-30</span></div>
+  </div>
+
+  <script>
+    // small static javascript to power search, filter, sort, preview, annotation toggle
+    (function(){
+      const q = document.getElementById('q');
+      const btnSearch = document.getElementById('btnSearch');
+      const filter = document.getElementById('filterCategory');
+      const sortBy = document.getElementById('sortBy');
+      const list = document.getElementById('essayList');
+      const items = Array.from(list.querySelectorAll('li'));
+      const toggleAnno = document.getElementById('toggleAnno');
+      const previewInner = document.getElementById('previewInner');
+
+      function showPreview(id){
+        const item = items.find(it => it.querySelector('a.open').dataset.id === id);
+        if(!item) return;
+        const title = item.querySelector('a.open').textContent;
+        const meta = item.querySelector('.meta').textContent;
+        const number = item.dataset.number;
+        const date = item.dataset.date;
+        const annotation = item.querySelector('.annotation').innerHTML;
+        previewInner.innerHTML = `
+          <h2>${title}</h2>
+          <div class="meta">(${number}) — ${meta} — <em>${date}</em></div>
+          <p>Short summary: This is a sample description for the item. Replace with real summary text.</p>
+          <div style="margin-top:8px;"><strong>Annotation</strong>
+            <div style="margin-top:6px; padding:8px; background:#fff9e6; border-left:3px solid #ffd166;">
+              ${annotation}
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <button id="dl" class="small">Download PDF</button>
+            <button id="openFullBtn" class="small">Open full page</button>
+          </div>
+        `;
+
+        // wire quick action links (example placeholder behavior)
+        document.getElementById('dl').onclick = () => {
+          alert('Download placeholder — replace href with actual PDF URL.');
+        };
+        document.getElementById('openFullBtn').onclick = () => {
+          alert('Open full page placeholder — link to article HTML or external site.');
+        };
+      }
+
+      // wire open links
+      list.addEventListener('click', (ev) => {
+        const a = ev.target.closest('a.open');
+        if(!a) return;
+        ev.preventDefault();
+        showPreview(a.dataset.id);
+      });
+
+      // search + filter + sort
+      function applyFilters(){
+        const term = q.value.trim().toLowerCase();
+        const cat = filter.value;
+        // filter
+        items.forEach(it => {
+          const title = it.querySelector('a.open').textContent.toLowerCase();
+          const meta = it.querySelector('.meta').textContent.toLowerCase();
+          const matchesTerm = term === '' || title.includes(term) || meta.includes(term);
+          const matchesCat = cat === 'all' || it.dataset.category === cat;
+          it.style.display = (matchesTerm && matchesCat) ? '' : 'none';
+        });
+
+        // sort: rebuild list order
+        const visible = items.filter(it => it.style.display !== 'none');
+        let ordered = visible.slice();
+        if(sortBy.value === 'number'){
+          ordered.sort((a,b) => (parseInt(a.dataset.number) || 0) - (parseInt(b.dataset.number) || 0));
+        } else if(sortBy.value === 'title'){
+          ordered.sort((a,b) => a.querySelector('a.open').textContent.localeCompare(b.querySelector('a.open').textContent));
+        } else if(sortBy.value === 'date'){
+          ordered.sort((a,b) => (b.dataset.date || '').localeCompare(a.dataset.date || ''));
+        }
+        // append in order
+        ordered.forEach(node => list.appendChild(node));
+      }
+
+      btnSearch.addEventListener('click', applyFilters);
+      q.addEventListener('keyup', (e) => { if(e.key === 'Enter') applyFilters(); });
+      filter.addEventListener('change', applyFilters);
+      sortBy.addEventListener('change', applyFilters);
+
+      // annotation toggle (toggles class that shows/hides .annotation)
+      toggleAnno.addEventListener('click', () => {
+        items.forEach(it => it.classList.toggle('show'));
+      });
+
+      // initialize: show first item preview
+      if(items.length) {
+        const firstId = items[0].querySelector('a.open').dataset.id;
+        showPreview(firstId);
+      }
+    })();
+  </script>
+</body>
+  </html>
