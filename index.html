@@ -1,308 +1,415 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Russell Portal — Essays</title>
-
-  <style>
-    /* Retro/clean style inspired by your screenshots */
-    :root{
-      --bg:#f7f4e0;
-      --teal:#78cbb3;
-      --link:#0b5ed7;
-      --card:#ffffff;
-      --muted:#666;
-      --maxw:920px;
-    }
-    body{
-      margin:0;
-      padding:14px;
-      font-family: "Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",Arial,sans-serif;
-      background:var(--bg);
-      color:#111;
-      -webkit-text-size-adjust:100%;
-    }
-    .container{ max-width:var(--maxw); margin:8px auto; }
-
-    header{
-      background:var(--teal);
-      color:white;
-      padding:20px;
-      font-weight:700;
-      font-size:1.45rem;
-      border-radius:4px;
-      box-sizing:border-box;
-      border:6px solid rgba(0,0,0,0.06);
-    }
-
-    .toolbar{
-      margin:12px 0;
-      display:flex;
-      gap:8px;
-      flex-wrap:wrap;
-      align-items:center;
-    }
-    .searchbox{ flex:1 1 220px; display:flex; gap:6px; }
-    input[type="search"]{
-      padding:8px 10px;
-      border:1px solid #cfcfcf;
-      border-radius:4px;
-      width:100%;
-      box-sizing:border-box;
-      background:white;
-    }
-    select, button{
-      padding:8px 10px;
-      border-radius:4px;
-      border:1px solid #cfcfcf;
-      background:white;
-      cursor:pointer;
-    }
-    button.small{ padding:7px 10px; }
-
-    .content{ display:flex; gap:18px; margin-top:8px; align-items:flex-start; }
-    .left{ flex:1 1 420px; }
-    .right{ width:300px; flex:0 0 300px; }
-
-    .card{
-      background:var(--card);
-      padding:12px;
-      border-radius:4px;
-      box-shadow: 0 0 0 1px rgba(0,0,0,0.02);
-      margin-bottom:12px;
-    }
-
-    .list-title{ font-weight:700; margin-bottom:8px; color:#222; }
-    ol.essays{ padding-left:18px; margin:0; }
-    ol.essays li{
-      margin:10px 0;
-    }
-    .meta{ color:var(--muted); font-size:0.95rem; display:block; margin-top:4px; }
-    a{ color:var(--link); text-decoration:underline; }
-    a.small{ font-size:0.95rem; margin-right:8px; }
-
-    /* annotation pop */
-    .annotation{ display:none; margin-top:8px; padding:8px; background:#fff9e6; border-left:3px solid #ffd166; font-size:0.95rem; }
-    .show .annotation{ display:block; }
-
-    /* sample article preview */
-    .article{
-      margin-top:8px;
-    }
-    .article h2{ margin:4px 0 8px 0; font-size:1.05rem; }
-    .article p{ margin:8px 0; line-height:1.5; }
-
-    /* footer small */
-    .foot{ margin-top:14px; color:var(--muted); font-size:0.9rem; }
-
-    @media (max-width:720px){
-      .content{ flex-direction:column-reverse; }
-      .right{ width:100%; }
-    }
-  </style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Retro Portal — Essays (embedded full texts)</title>
+<style>
+  :root{--bg:#f7f4e0;--teal:#78cbb3;--card:#fff;--muted:#666;--link:#0b5ed7;--maxw:1100px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;background:var(--bg);color:#111}
+  .wrap{max-width:var(--maxw);margin:12px auto;padding:12px;display:flex;gap:18px}
+  nav.sidebar{width:260px;background:var(--card);padding:12px;border-radius:6px;flex:0 0 260px;box-shadow:0 0 0 1px rgba(0,0,0,0.03)}
+  nav.sidebar h3{margin:0 0 8px 0}
+  nav.sidebar ul{padding:0;margin:0;list-style:none}
+  nav.sidebar li{margin:6px 0}
+  nav.sidebar a{color:var(--link);text-decoration:underline}
+  main{flex:1 1 auto;min-width:0}
+  header{background:var(--teal);color:#fff;padding:14px;border-radius:6px;margin-bottom:12px;font-weight:700}
+  .card{background:var(--card);padding:12px;border-radius:6px;margin-bottom:12px;box-shadow:0 0 0 1px rgba(0,0,0,0.03)}
+  ol{padding-left:18px}
+  li.item{margin:10px 0}
+  .meta{color:var(--muted);font-size:0.92rem;display:block;margin-top:4px}
+  .annotation{margin-top:8px;padding:8px;background:#fff9e6;border-left:3px solid #ffd166}
+  .btn{display:inline-block;padding:6px 8px;border-radius:4px;border:1px solid #ddd;background:#fff;cursor:pointer}
+  .actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  #fullView{display:none;padding:14px}
+  #fullView h1{margin:0 0 8px 0;font-size:1.35rem}
+  #fullView .meta{margin-bottom:12px}
+  .backBtn{margin-top:12px}
+  .hidden{display:none}
+  @media(max-width:880px){.wrap{flex-direction:column}nav.sidebar{width:100%;flex:0 0 auto}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>Bertrand Russell: Portal — Essays & Notes</header>
+<header style="max-width:1100px;margin:12px auto;padding:12px 14px;background:var(--teal);color:#fff;border-radius:6px">Russell Portal — Essays (embedded)<span style="float:right;font-weight:400;font-size:0.95rem;opacity:.95">最終更新: <span id="lastUpdated">2025-11-30</span></span></header>
 
-    <div class="toolbar card">
-      <div class="searchbox">
-        <input id="q" type="search" placeholder="Search titles, authors, keywords…" />
-        <button id="btnSearch" class="small">Search</button>
+<div class="wrap" role="main">
+  <nav class="sidebar" aria-label="Main navigation">
+    <h3>Contents</h3>
+    <ul>
+      <li><a href="#essay-e1" class="navlink">(01) Russell Speaks</a></li>
+      <li><a href="#essay-e2" class="navlink">(02) The Practice and Theory of Bolshevism</a></li>
+      <li><a href="#essay-e3" class="navlink">(03) Why I Am Not a Christian</a></li>
+      <li><a href="#essay-e4" class="navlink">(04) Introduction to Mathematical Philosophy</a></li>
+    </ul>
+
+    <hr/>
+    <div style="font-size:.95rem"><a href="#index" class="navlink">Index</a> · <a href="#favorites" id="showFavLink">Favorites</a></div>
+    <hr/>
+    <div style="margin-top:8px;color:var(--muted);font-size:.95rem">
+      <div><strong>Quick filter</strong></div>
+      <button class="btn" data-filter="all">All</button>
+      <button class="btn" data-filter="essay">Essay</button>
+      <button class="btn" data-filter="translation">Translation</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Search + small toolbar -->
+    <div class="card" id="toolbar">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input id="search" type="search" placeholder="Search titles, authors, keywords…" style="flex:1;padding:8px;border-radius:6px;border:1px solid #ddd">
+        <button id="clearSearch" class="btn">Clear</button>
+        <button id="toggleAnnotations" class="btn">Toggle annotations</button>
+        <button id="openGloss" class="btn">Glossary</button>
+      </div>
+    </div>
+
+    <!-- List of items -->
+    <section id="listArea" class="card" aria-live="polite">
+      <div style="font-weight:700;margin-bottom:8px">Essays & items (click title to preview or click "Open full" to read inline)</div>
+      <ol id="items">
+        <!-- Each <li> is a simple record; add data-full="full-eX" to link to the embedded full text template -->
+        <li class="item" data-id="e1" data-category="essay" data-date="1974-05-01" data-full="full-e1">
+          (01) <a href="#essay-e1" class="openTitle">Russell Speaks</a>
+          <span class="meta">— Takashi Tomiya (newsletter 01)</span>
+          <div class="annotation hidden">Annotation: short note about this essay and publication details.</div>
+        </li>
+
+        <li class="item" data-id="e2" data-category="essay" data-date="1974-06-01" data-full="full-e2">
+          (02) <a href="#essay-e2" class="openTitle">The Practice and Theory of Bolshevism</a>
+          <span class="meta">— Teruhiko Egami (newsletter 02)</span>
+          <div class="annotation hidden">Annotation: translation notes and references.</div>
+        </li>
+
+        <li class="item" data-id="e3" data-category="translation" data-date="1974-07-01" data-full="full-e3">
+          (03) <a href="#essay-e3" class="openTitle">Why I Am Not a Christian</a>
+          <span class="meta">— Masaru Otake (translation) (newsletter 03)</span>
+          <div class="annotation hidden">Annotation: textual variants and translator commentary.</div>
+        </li>
+
+        <li class="item" data-id="e4" data-category="essay" data-date="1974-08-01" data-full="full-e4">
+          (04) <a href="#essay-e4" class="openTitle">Introduction to Mathematical Philosophy</a>
+          <span class="meta">— Hideyoshi Nakamura (newsletter 04)</span>
+          <div class="annotation hidden">Annotation: chapter notes and recommended readings.</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Preview pane -->
+    <aside id="preview" class="card" aria-live="polite">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-weight:700">Article preview</div>
+        <div><button id="favPreviewBtn" class="btn">☆ Favorite</button></div>
       </div>
 
-      <select id="filterCategory" title="Filter by category">
-        <option value="all">All categories</option>
-        <option value="essay">Essay</option>
-        <option value="commentary">Commentary</option>
-        <option value="translation">Translation</option>
-        <option value="review">Review</option>
-      </select>
-
-      <select id="sortBy" title="Sort">
-        <option value="number">By newsletter number</option>
-        <option value="title">By title (A→Z)</option>
-        <option value="date">By date (new→old)</option>
-      </select>
-
-      <button id="toggleAnno" title="Show/hide annotations" class="small">Toggle annotations</button>
-    </div>
-
-    <div class="content">
-      <!-- LEFT: list -->
-      <div class="left">
-        <div class="card">
-          <div class="list-title">Essays & related items (click to open)</div>
-
-          <!-- Numbering style: (NN) "Title" — (issue) -->
-          <ol id="essayList" class="essays">
-            <li data-category="essay" data-number="01" data-date="1974-05-01">
-              (01) <a href="#" class="open" data-id="e1">"Russell Speaks"</a>
-              <span class="meta">— with annotation by Takashi Tomiya (newsletter 01)</span>
-              <div class="annotation">Annotation: Short notes on original publication, Japanese editor remarks, and references.</div>
-            </li>
-
-            <li data-category="essay" data-number="02" data-date="1974-06-01">
-              (02) <a href="#" class="open" data-id="e2">"The Practice and Theory of Bolshevism"</a>
-              <span class="meta">— Teruhiko Egami (newsletter 02)</span>
-              <div class="annotation">Annotation: Translation notes, bibliographic references, and links to scans.</div>
-            </li>
-
-            <li data-category="translation" data-number="03" data-date="1974-07-01">
-              (03) <a href="#" class="open" data-id="e3">"Why I Am Not a Christian"</a>
-              <span class="meta">— Masaru Otake (translation) (newsletter 03)</span>
-              <div class="annotation">Annotation: Translator commentary and textual variants.</div>
-            </li>
-
-            <li data-category="essay" data-number="04" data-date="1974-08-01">
-              (04) <a href="#" class="open" data-id="e4">"Introduction to Mathematical Philosophy"</a>
-              <span class="meta">— Hideyoshi Nakamura (newsletter 04)</span>
-              <div class="annotation">Annotation: Short chapter notes and recommended readings.</div>
-            </li>
-
-            <!-- more sample items -->
-            <li data-category="commentary" data-number="05" data-date="1974-09-01">
-              (05) <a href="#" class="open" data-id="e5">"The Novel" — Sachatopolk</a>
-              <span class="meta">— Osamu Ono (commentary) (newsletter 05)</span>
-              <div class="annotation">Annotation: Publisher history and context.</div>
-            </li>
-          </ol>
-
-          <div class="foot">Tip: click an essay title to preview; use the search or filters to narrow results.</div>
-        </div>
+      <div id="previewInner" style="margin-top:10px">
+        <h2>Select an essay to see details</h2>
+        <div class="meta">Click a title to preview; click <em>Open full</em> to read the embedded full text.</div>
       </div>
+    </aside>
 
-      <!-- RIGHT: preview / options -->
-      <aside class="right">
-        <div id="preview" class="card">
-          <div style="font-weight:700">Article preview</div>
+    <!-- Full article view (in-page, replaces list/preview when opened) -->
+    <article id="fullView" class="card" role="article" aria-live="polite">
+      <!-- This area is filled from <template> blocks below when the user opens "full" -->
+      <div id="fullInner"></div>
+      <div style="margin-top:12px">
+        <button id="backToList" class="btn backBtn">◀ Back to list</button>
+        <button id="printBtn" class="btn">Print</button>
+        <button id="downloadHtmlBtn" class="btn">Download HTML</button>
+      </div>
+    </article>
+  </main>
+</div>
 
-          <div id="previewInner" class="article">
-            <h2>Select an essay to see details</h2>
-            <p class="meta">Includes: issue number, author, short summary, download links, and annotation toggle.</p>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:12px;">
-          <div style="font-weight:700; margin-bottom:6px;">Quick actions</div>
-          <div>
-            <a id="downloadPdf" class="small" href="#" download>Download PDF</a><br/>
-            <a id="openFull" class="small" href="#" target="_blank">Open full page</a><br/>
-            <a id="viewSources" class="small" href="#">View sources / bibliog.</a><br/>
-            <a id="saveFav" class="small" href="#">Save to favorites</a>
-          </div>
-        </div>
-      </aside>
+<!-- Glossary (simple modal) -->
+<div id="glossModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);align-items:center;justify-content:center;padding:18px;z-index:40">
+  <div style="background:#fff;padding:14px;border-radius:8px;max-width:820px;width:100%;max-height:80vh;overflow:auto">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong>Glossary / 用語集</strong>
+      <button id="closeGloss" class="btn">✕</button>
     </div>
-
-    <div class="card" style="margin-top:12px;">
-      <div style="font-weight:700">How entries are formatted</div>
-      <ul style="margin:8px 0 0 18px; color:var(--muted)">
-        <li>Numbers in parentheses show the newsletter issue (like your screenshots).</li>
-        <li>Click title → preview; click "Open full page" in preview to read the full text (or download PDF).</li>
-        <li>Annotations are short editorial notes attached to each item; use the toggle to show/hide them.</li>
-      </ul>
+    <div style="margin-top:8px">
+      <input id="glossSearch" type="search" placeholder="Search glossary…" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px">
     </div>
-
-    <div class="foot">Last updated: <span id="lastUpdated">2025-11-30</span></div>
+    <ul id="glossList" style="margin-top:10px">
+      <li><strong>Analytic philosophy</strong> — A tradition concerned with language, logic, and clarity of argument.</li>
+      <li><strong>Russellian</strong> — Adjective describing ideas or scholars influenced by Bertrand Russell.</li>
+      <li><strong>Translation variant</strong> — Different translated renderings of the same passage.</li>
+    </ul>
   </div>
+</div>
 
-  <script>
-    // small static javascript to power search, filter, sort, preview, annotation toggle
-    (function(){
-      const q = document.getElementById('q');
-      const btnSearch = document.getElementById('btnSearch');
-      const filter = document.getElementById('filterCategory');
-      const sortBy = document.getElementById('sortBy');
-      const list = document.getElementById('essayList');
-      const items = Array.from(list.querySelectorAll('li'));
-      const toggleAnno = document.getElementById('toggleAnno');
-      const previewInner = document.getElementById('previewInner');
+<!-- =====================
+     Full article templates
+     (Place full article HTML inside templates.)
+     To add a new essay:
+     1) Add an <li> above with data-id="eX" and data-full="full-eX"
+     2) Add a <template id="full-eX"> block below with the full HTML
+     3) Add a sidebar <a href="#full-eX"> link if you want
+     ===================== -->
+<template id="full-e1">
+  <article>
+    <h1>Russell Speaks</h1>
+    <div class="meta">(01) — Takashi Tomiya — 1974-05-01</div>
+    <p><strong>Short summary:</strong> This essay explores Russell's public speeches and public intellectual role.</p>
 
-      function showPreview(id){
-        const item = items.find(it => it.querySelector('a.open').dataset.id === id);
-        if(!item) return;
-        const title = item.querySelector('a.open').textContent;
-        const meta = item.querySelector('.meta').textContent;
-        const number = item.dataset.number;
-        const date = item.dataset.date;
-        const annotation = item.querySelector('.annotation').innerHTML;
-        previewInner.innerHTML = `
-          <h2>${title}</h2>
-          <div class="meta">(${number}) — ${meta} — <em>${date}</em></div>
-          <p>Short summary: This is a sample description for the item. Replace with real summary text.</p>
-          <div style="margin-top:8px;"><strong>Annotation</strong>
-            <div style="margin-top:6px; padding:8px; background:#fff9e6; border-left:3px solid #ffd166;">
-              ${annotation}
-            </div>
-          </div>
-          <div style="margin-top:8px;">
-            <button id="dl" class="small">Download PDF</button>
-            <button id="openFullBtn" class="small">Open full page</button>
-          </div>
-        `;
+    <h2>1. Introduction</h2>
+    <p>This is the full text of "Russell Speaks". Replace these paragraphs with the real essay content (UTF-8). The template accepts arbitrary HTML: headings, images, blockquotes, footnotes, etc.</p>
 
-        // wire quick action links (example placeholder behavior)
-        document.getElementById('dl').onclick = () => {
-          alert('Download placeholder — replace href with actual PDF URL.');
-        };
-        document.getElementById('openFullBtn').onclick = () => {
-          alert('Open full page placeholder — link to article HTML or external site.');
-        };
-      }
+    <h2>2. Main points</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p>
 
-      // wire open links
-      list.addEventListener('click', (ev) => {
-        const a = ev.target.closest('a.open');
-        if(!a) return;
-        ev.preventDefault();
-        showPreview(a.dataset.id);
-      });
+    <hr/>
+    <p class="meta">Source: Newsletter 01. Translator/Editor notes: …</p>
+  </article>
+</template>
 
-      // search + filter + sort
-      function applyFilters(){
-        const term = q.value.trim().toLowerCase();
-        const cat = filter.value;
-        // filter
-        items.forEach(it => {
-          const title = it.querySelector('a.open').textContent.toLowerCase();
-          const meta = it.querySelector('.meta').textContent.toLowerCase();
-          const matchesTerm = term === '' || title.includes(term) || meta.includes(term);
-          const matchesCat = cat === 'all' || it.dataset.category === cat;
-          it.style.display = (matchesTerm && matchesCat) ? '' : 'none';
-        });
+<template id="full-e2">
+  <article>
+    <h1>The Practice and Theory of Bolshevism</h1>
+    <div class="meta">(02) — Teruhiko Egami — 1974-06-01</div>
+    <p>Full essay content goes here. Use paragraphs, lists, and any inline references you'd like.</p>
+    <h2>Notes</h2>
+    <p>Annotation and bibliography can be included at the end of the template.</p>
+    <hr/>
+    <p class="meta">Source: Newsletter 02.</p>
+  </article>
+</template>
 
-        // sort: rebuild list order
-        const visible = items.filter(it => it.style.display !== 'none');
-        let ordered = visible.slice();
-        if(sortBy.value === 'number'){
-          ordered.sort((a,b) => (parseInt(a.dataset.number) || 0) - (parseInt(b.dataset.number) || 0));
-        } else if(sortBy.value === 'title'){
-          ordered.sort((a,b) => a.querySelector('a.open').textContent.localeCompare(b.querySelector('a.open').textContent));
-        } else if(sortBy.value === 'date'){
-          ordered.sort((a,b) => (b.dataset.date || '').localeCompare(a.dataset.date || ''));
-        }
-        // append in order
-        ordered.forEach(node => list.appendChild(node));
-      }
+<template id="full-e3">
+  <article>
+    <h1>Why I Am Not a Christian</h1>
+    <div class="meta">(03) — Masaru Otake (translation) — 1974-07-01</div>
+    <p>Full translation text / editorial notes live here. You can add footnotes as <sup>[1]</sup> or link to endnotes.</p>
+    <hr/>
+    <p class="meta">Source: Newsletter 03.</p>
+  </article>
+</template>
 
-      btnSearch.addEventListener('click', applyFilters);
-      q.addEventListener('keyup', (e) => { if(e.key === 'Enter') applyFilters(); });
-      filter.addEventListener('change', applyFilters);
-      sortBy.addEventListener('change', applyFilters);
+<template id="full-e4">
+  <article>
+    <h1>Introduction to Mathematical Philosophy</h1>
+    <div class="meta">(04) — Hideyoshi Nakamura — 1974-08-01</div>
+    <p>Full chapter-style notes or a short excerpt can be placed here. Prefer small paragraphs for readable retro style.</p>
+    <hr/>
+    <p class="meta">Source: Newsletter 04.</p>
+  </article>
+</template>
 
-      // annotation toggle (toggles class that shows/hides .annotation)
-      toggleAnno.addEventListener('click', () => {
-        items.forEach(it => it.classList.toggle('show'));
-      });
+<script>
+/* ================
+   Core app behavior
+   ================ */
+const items = Array.from(document.querySelectorAll('#items .item'));
+const previewInner = document.getElementById('previewInner');
+const preview = document.getElementById('preview');
+const fullView = document.getElementById('fullView');
+const fullInner = document.getElementById('fullInner');
+const favPreviewBtn = document.getElementById('favPreviewBtn');
+const showFavLink = document.getElementById('showFavLink');
 
-      // initialize: show first item preview
-      if(items.length) {
-        const firstId = items[0].querySelector('a.open').dataset.id;
-        showPreview(firstId);
-      }
-    })();
-  </script>
+const STORAGE_KEY = 'retro_portal_favs_v1';
+let favorites = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+/* Render preview from item element */
+function renderPreview(li){
+  const title = li.querySelector('.openTitle').textContent;
+  const meta = li.querySelector('.meta').textContent;
+  const annotation = li.querySelector('.annotation').innerHTML;
+  previewInner.innerHTML = `
+    <h2>${title}</h2>
+    <div class="meta">${meta} — <em>${li.dataset.date}</em></div>
+    <p style="margin-top:10px">Short summary: Replace this placeholder with the essay blurb.</p>
+    <div style="margin-top:10px"><strong>Annotation</strong><div class="annotation">${annotation}</div></div>
+    <div class="actions">
+      <button class="btn" id="openFullBtn">Open full</button>
+      <button class="btn" id="copyCite">Copy citation</button>
+    </div>
+  `;
+  // wire open full button
+  document.getElementById('openFullBtn').onclick = () => {
+    // navigate to #full-<id> to show full text
+    location.hash = 'full-' + li.dataset.id;
+  };
+  // copy citation
+  document.getElementById('copyCite').onclick = () => {
+    const cite = `${title}. ${meta} (${li.dataset.date})`;
+    navigator.clipboard?.writeText(cite).then(()=> alert('Citation copied to clipboard.'));
+  };
+  // favorite toggle label
+  favPreviewBtn.textContent = (favorites.includes(li.dataset.id) ? '★ Favorited' : '☆ Favorite');
+}
+
+/* Show the embedded full article (from <template id="full-...">) */
+function showFull(id){
+  const templateId = 'full-' + id;
+  const t = document.getElementById(templateId);
+  if(!t){
+    fullInner.innerHTML = `<h1>Not found</h1><p class="meta">No embedded full text for ${id}.</p>`;
+  } else {
+    // clone template content
+    fullInner.innerHTML = '';
+    fullInner.appendChild(t.content.cloneNode(true));
+  }
+  // show full view and hide preview/list for focus
+  fullView.style.display = 'block';
+  // If you want to hide the list and preview visually, you can add styles. For now we scroll:
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* Back to list */
+document.getElementById('backToList').addEventListener('click', ()=>{
+  location.hash = 'index';
+});
+
+/* Print full (delegated) */
+document.getElementById('printBtn').addEventListener('click', ()=> {
+  // Print only the full article by opening a new window with the article HTML (keeps it local)
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Print</title></head><body>${fullInner.innerHTML}</body></html>`;
+  const w = window.open('', '_blank');
+  w.document.write(html);
+  w.document.close();
+  w.print();
+});
+
+/* Download HTML of the current full article */
+document.getElementById('downloadHtmlBtn').addEventListener('click', ()=>{
+  const blob = new Blob([fullInner.innerHTML], {type:'text/html;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'essay.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+/* Hash routing */
+function handleHash(){
+  const h = location.hash.replace('#','');
+  if(!h || h === 'index'){
+    // show default list + preview area
+    fullView.style.display = 'none';
+    // if first item exists, show preview
+    const first = items[0];
+    if(first) renderPreview(first);
+    return;
+  }
+  if(h.startsWith('essay-')){
+    const id = h.replace('essay-','');
+    const li = items.find(it => it.dataset.id === id);
+    if(li) renderPreview(li);
+    fullView.style.display = 'none';
+    return;
+  }
+  if(h.startsWith('full-')){
+    const id = h.replace('full-','');
+    const li = items.find(it => it.dataset.id === id);
+    if(li) {
+      renderPreview(li); // update preview too
+    }
+    showFull(id);
+    return;
+  }
+  if(h === 'favorites'){
+    showFavorites();
+    fullView.style.display = 'none';
+    return;
+  }
+}
+
+/* Wire clicks on list titles (anchors will change hash) */
+document.querySelectorAll('.openTitle').forEach(a => {
+  a.addEventListener('click', (e)=> {
+    // anchor href updates hash; let hashchange handle page update
+  });
+});
+
+/* Favorite toggle in preview (adds/removes current preview item) */
+favPreviewBtn.addEventListener('click', ()=>{
+  // get preview title and map to item
+  const h2 = previewInner.querySelector('h2');
+  if(!h2) return alert('Select an essay first.');
+  const title = h2.textContent;
+  const li = items.find(it => it.querySelector('.openTitle').textContent === title);
+  if(!li) return;
+  const id = li.dataset.id;
+  if(favorites.includes(id)) favorites = favorites.filter(x => x !== id);
+  else favorites.push(id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+  renderPreview(li);
+});
+
+/* Show favorites list in preview area */
+function showFavorites(){
+  if(favorites.length === 0){
+    previewInner.innerHTML = '<h2>Favorites</h2><p class="meta">No favorites yet. Use the ☆ Favorite button in the preview to add items.</p>';
+    return;
+  }
+  const favItems = items.filter(it => favorites.includes(it.dataset.id));
+  let html = '<h2>Favorites</h2><ol>';
+  favItems.forEach(it => {
+    const title = it.querySelector('.openTitle').textContent;
+    const meta = it.querySelector('.meta').textContent;
+    html += `<li><a href="#essay-${it.dataset.id}">${title}</a><div class="meta">${meta}</div></li>`;
+  });
+  html += '</ol>';
+  previewInner.innerHTML = html;
+}
+
+/* Simple search and filter */
+document.getElementById('search').addEventListener('input', (e)=>{
+  const q = e.target.value.trim().toLowerCase();
+  items.forEach(li => {
+    li.style.display = (li.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+});
+document.getElementById('clearSearch').addEventListener('click', ()=>{
+  document.getElementById('search').value = '';
+  items.forEach(li => li.style.display = '');
+});
+
+/* Toggle annotations */
+document.getElementById('toggleAnnotations').addEventListener('click', ()=>{
+  items.forEach(li => {
+    const a = li.querySelector('.annotation');
+    if(a) a.classList.toggle('hidden');
+  });
+});
+
+/* Quick filter buttons in sidebar */
+document.querySelectorAll('nav.sidebar button[data-filter]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const f = btn.dataset.filter;
+    items.forEach(li => {
+      li.style.display = (f === 'all' || li.dataset.category === f) ? '' : 'none';
+    });
+  });
+});
+
+/* Glossary modal */
+const glossModal = document.getElementById('glossModal');
+document.getElementById('openGloss').addEventListener('click', ()=> glossModal.style.display = 'flex');
+document.getElementById('closeGloss').addEventListener('click', ()=> glossModal.style.display = 'none');
+document.getElementById('glossSearch').addEventListener('input', (e)=>{
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('#glossList li').forEach(li=> li.style.display = li.textContent.toLowerCase().includes(q) ? '' : 'none');
+});
+
+/* Show favorites link */
+document.getElementById('showFavLink').addEventListener('click', (e)=> { e.preventDefault(); location.hash = 'favorites'; });
+
+/* initial preview & routing */
+window.addEventListener('load', ()=>{
+  if(!location.hash) {
+    // show first preview by default
+    const first = items[0];
+    if(first) renderPreview(first);
+  }
+  handleHash();
+});
+window.addEventListener('hashchange', handleHash);
+</script>
+
 </body>
   </html>
